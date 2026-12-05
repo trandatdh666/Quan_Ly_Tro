@@ -1,0 +1,200 @@
+﻿<Window x:Class="PMQLNhaTro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PMQLNhaTro"
+        mc:Ignorable="d"
+        Title="Quản Lý Nhà Trọ" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Background="#f8f9fa">
+
+    <Window.Resources>
+        <!-- Menu Button Style -->
+        <Style x:Key="MenuButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#2c3e50"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Margin="10,0">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                            VerticalAlignment="Center"
+                                            Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#e8f4fd"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Active Menu Button Style -->
+        <Style x:Key="ActiveMenuButton" TargetType="Button" BasedOn="{StaticResource MenuButton}">
+            <Setter Property="Background" Value="#27ae60"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#229954"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Header Button Style -->
+        <Style x:Key="HeaderButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#2c3e50"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#ecf0f1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#e1e5e9" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Logo and Title -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="🏠" FontSize="24" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="QUẢN LÝ NHÀ TRỌ" 
+                              FontSize="18" 
+                              FontWeight="Bold" 
+                              Foreground="#2c3e50"
+                              VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- User Info and Actions -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock x:Name="txtUserInfo" 
+                              Text="Xin chào, Admin"
+                              FontSize="14"
+                              Foreground="#7f8c8d"
+                              VerticalAlignment="Center"
+                              Margin="0,0,15,0"/>
+                    <Button x:Name="btnDoiMatKhau" Content="🔑 Đổi mật khẩu" 
+                            Style="{StaticResource HeaderButton}"
+                            Click="BtnDoiMatKhau_Click"/>
+                    <Button Content="Đăng xuất" 
+                            Style="{StaticResource HeaderButton}"
+                            Click="BtnLogout_Click"/>
+                    <Button Content="Thoát" 
+                            Style="{StaticResource HeaderButton}"
+                            Click="BtnExit_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Sidebar Menu -->
+            <Border Grid.Column="0" Background="White" BorderBrush="#e1e5e9" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,20">
+                        <Button x:Name="btnTrangChu" Content="🏠 Trang chủ" 
+                                Style="{StaticResource ActiveMenuButton}" 
+                                Click="MenuButton_Click" Tag="TrangChu"/>
+
+                        <Button x:Name="btnPhongTro" Content="🏘️ Quản lý phòng trọ" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="PhongTro"/>
+
+                        <Button x:Name="btnKhachThue" Content="👥 Quản lý khách thuê" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="KhachThue"/>
+
+                        <Button x:Name="btnHopDong" Content="📄 Quản lý hợp đồng" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="HopDong"/>
+
+                        <Button x:Name="btnDichVu" Content="⚡ Quản lý dịch vụ" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="DichVu"/>
+
+                        <Button x:Name="btnHoaDon" Content="🧾 Quản lý hóa đơn" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="HoaDon"/>
+
+                        <Button x:Name="btnChiTietHoaDon" Content="📋 Chi tiết hóa đơn" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="ChiTietHoaDon"/>
+
+                        <Button x:Name="btnThanhToan" Content="💰 Thanh toán" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="ThanhToan"/>
+
+                        <Button x:Name="btnThongKe" Content="📊 Thống kê báo cáo" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="ThongKe"/>
+
+                        <Button x:Name="btnTaiKhoan" Content="🔐 Quản lý tài khoản" 
+                                Style="{StaticResource MenuButton}" 
+                                Click="MenuButton_Click" Tag="TaiKhoan"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Content Area -->
+            <Grid Grid.Column="1" Background="#f8f9fa">
+                <!-- Content Container for UserControls -->
+                <ContentControl x:Name="MainContentControl" 
+                               Margin="0,0,0,0"
+                               Background="Transparent">
+                    <!-- Default Content -->
+                    <Grid>
+                        <StackPanel VerticalAlignment="Center" 
+                                   HorizontalAlignment="Center"/>
+                    </Grid>
+                </ContentControl>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

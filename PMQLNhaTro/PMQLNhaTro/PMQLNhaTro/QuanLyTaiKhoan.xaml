@@ -1,0 +1,150 @@
+<UserControl x:Class="PMQLNhaTro.QuanLyTaiKhoan"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <UserControl.Resources>
+        <Style x:Key="NutChucNang" TargetType="Button">
+            <Setter Property="Width" Value="130"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style x:Key="NhanTruong" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="5"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2E4057" Padding="15">
+            <TextBlock Text="QUẢN LÝ TÀI KHOẢN" FontSize="24" FontWeight="Bold"
+                       Foreground="White" HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Form nhập liệu -->
+        <Border Grid.Row="1" Background="#F5F5F5" Padding="20,15" Margin="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,15,12">
+                    <TextBlock Text="Tên đăng nhập:" Style="{StaticResource NhanTruong}"/>
+                    <TextBox x:Name="txtTenDangNhap" Height="35" Padding="8" FontSize="14" MaxLength="50"/>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,15,12">
+                    <TextBlock Text="Họ và tên:" Style="{StaticResource NhanTruong}"/>
+                    <TextBox x:Name="txtHoTen" Height="35" Padding="8" FontSize="14" MaxLength="100"/>
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,12">
+                    <TextBlock Text="Vai trò:" Style="{StaticResource NhanTruong}"/>
+                    <ComboBox x:Name="cmbVaiTro" Height="35" Padding="8" FontSize="14" SelectedValuePath="Content">
+                        <ComboBoxItem Content="Nhân viên"/>
+                        <ComboBoxItem Content="Quản lý"/>
+                        <ComboBoxItem Content="Admin"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,15,12">
+                    <TextBlock Text="Email:" Style="{StaticResource NhanTruong}"/>
+                    <TextBox x:Name="txtEmail" Height="35" Padding="8" FontSize="14" MaxLength="100"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,15,12">
+                    <TextBlock Text="Số điện thoại:" Style="{StaticResource NhanTruong}"/>
+                    <TextBox x:Name="txtSoDienThoai" Height="35" Padding="8" FontSize="14" MaxLength="15"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,12">
+                    <TextBlock Text="Trạng thái:" Style="{StaticResource NhanTruong}"/>
+                    <ComboBox x:Name="cmbTrangThai" Height="35" Padding="8" FontSize="14" SelectedValuePath="Content">
+                        <ComboBoxItem Content="Hoạt động"/>
+                        <ComboBoxItem Content="Khóa"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,15,4">
+                    <TextBlock x:Name="lblMatKhau" Text="Mật khẩu:" Style="{StaticResource NhanTruong}"/>
+                    <PasswordBox x:Name="pwdMatKhau" Height="35" Padding="8" FontSize="14" MaxLength="64"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,15,4">
+                    <TextBlock Text="Nhập lại mật khẩu:" Style="{StaticResource NhanTruong}"/>
+                    <PasswordBox x:Name="pwdXacNhan" Height="35" Padding="8" FontSize="14" MaxLength="64"/>
+                </StackPanel>
+                <TextBlock Grid.Row="2" Grid.Column="2" x:Name="lblGoiY" VerticalAlignment="Bottom" Margin="0,0,0,10"
+                           TextWrapping="Wrap" Foreground="#757575" FontStyle="Italic"
+                           Text="Mật khẩu tối thiểu 6 ký tự."/>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="3" Grid.ColumnSpan="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+                    <Button x:Name="btnThem" Content="Thêm Mới" Style="{StaticResource NutChucNang}" Background="#4CAF50" Click="btnThem_Click"/>
+                    <Button x:Name="btnSua" Content="Cập Nhật" Style="{StaticResource NutChucNang}" Background="#FF9800" Click="btnSua_Click"/>
+                    <Button x:Name="btnKhoa" Content="Khóa / Mở khóa" Style="{StaticResource NutChucNang}" Background="#795548" Click="btnKhoa_Click"/>
+                    <Button x:Name="btnXoa" Content="Xóa" Style="{StaticResource NutChucNang}" Background="#F44336" Click="btnXoa_Click"/>
+                    <Button x:Name="btnLamMoi" Content="Làm Mới" Style="{StaticResource NutChucNang}" Background="#607D8B" Click="btnLamMoi_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Danh sách tài khoản (không hiển thị mật khẩu) -->
+        <Border Grid.Row="2" Background="White" Margin="10" BorderBrush="#E0E0E0" BorderThickness="1">
+            <DataGrid x:Name="dgTaiKhoan" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                      SelectionMode="Single" GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                      AlternatingRowBackground="#F9F9F9" RowHeight="36"
+                      SelectionChanged="dgTaiKhoan_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã" Binding="{Binding MaTaiKhoan}" Width="60"/>
+                    <DataGridTextColumn Header="Tên đăng nhập" Binding="{Binding TenDangNhap}" Width="140"/>
+                    <DataGridTextColumn Header="Họ và tên" Binding="{Binding HoTen}" Width="180"/>
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                    <DataGridTextColumn Header="Số điện thoại" Binding="{Binding SoDienThoai}" Width="120"/>
+                    <DataGridTextColumn Header="Vai trò" Binding="{Binding VaiTro}" Width="100"/>
+                    <DataGridTextColumn Header="Trạng thái" Binding="{Binding TrangThai}" Width="100"/>
+                    <DataGridTextColumn Header="Ngày tạo" Binding="{Binding NgayTao, StringFormat=dd/MM/yyyy}" Width="100"/>
+                    <DataGridTextColumn Header="Cập nhật" Binding="{Binding NgayCapNhat, StringFormat=dd/MM/yyyy HH:mm}" Width="130"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="3" Background="#F5F5F5" Height="35">
+            <StatusBarItem>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Trạng thái: " FontWeight="Bold"/>
+                    <TextBlock x:Name="lblStatus" Text="Sẵn sàng" FontWeight="Bold" Foreground="#2196F3"/>
+                </StackPanel>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Tổng số tài khoản: " FontWeight="Bold"/>
+                    <TextBlock x:Name="lblTongSo" Text="0" FontWeight="Bold" Foreground="#4CAF50"/>
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>

@@ -1,0 +1,158 @@
+﻿<UserControl x:Class="PMQLNhaTro.HoaDon"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PMQLNhaTro"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2E4057" Padding="15">
+            <TextBlock Text="QUẢN LÝ HÓA ĐƠN" 
+                      FontSize="24" 
+                      FontWeight="Bold" 
+                      Foreground="White" 
+                      HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- Form nhập liệu -->
+        <Border Grid.Row="1" Background="#F8F9FA" Padding="20" Margin="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Search Row -->
+                <Grid Grid.Row="0" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtTimKiem" Height="30" Padding="5" Margin="0,0,10,0" TextChanged="txtTimKiem_TextChanged"/>
+                    <Button x:Name="btnTimKiem" Content="Tìm Kiếm" Width="100" Height="30" Grid.Column="1" 
+                            Background="#17A2B8" Foreground="White" FontWeight="Bold" Click="btnTimKiem_Click"/>
+                </Grid>
+
+                <!-- Row 1 -->
+                <Grid Grid.Row="1" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Mã Phòng:" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="cmbMaPhong" Height="30" Padding="5" DisplayMemberPath="SoPhong"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="10,0">
+                        <TextBlock Text="Mã Hợp Đồng:" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="cmbMaHopDong" Height="30" Padding="5" DisplayMemberPath="MaHopDong"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Margin="10,0,0,0">
+                        <TextBlock Text="Ngày Lập:" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <DatePicker x:Name="dpNgayLap" Height="30" Padding="5"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Row 2 -->
+                <Grid Grid.Row="2" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                        <TextBlock Text="Tổng Tiền (VNĐ):" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBox x:Name="txtTongTien" Height="30" Padding="5"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="10,0">
+                        <TextBlock Text="Trạng Thái Thanh Toán:" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="cmbTrangThaiThanhToan" Height="30" Padding="5">
+                            <ComboBoxItem Content="Đã thanh toán"/>
+                            <ComboBoxItem Content="Chưa thanh toán"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Buttons -->
+                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Button x:Name="btnThem" Content="Thêm" 
+                           Width="100" Height="35" Margin="5"
+                           Background="#28A745" Foreground="White"
+                           FontWeight="Bold" Click="btnThem_Click"/>
+                    <Button x:Name="btnSua" Content="Sửa" 
+                           Width="100" Height="35" Margin="5"
+                           Background="#FFC107" Foreground="Black"
+                           FontWeight="Bold" Click="btnSua_Click"/>
+                    <Button x:Name="btnXoa" Content="Xóa" 
+                           Width="100" Height="35" Margin="5"
+                           Background="#DC3545" Foreground="White"
+                           FontWeight="Bold" Click="btnXoa_Click"/>
+                    <Button x:Name="btnLamMoi" Content="Làm Mới" 
+                           Width="100" Height="35" Margin="5"
+                           Background="#6C757D" Foreground="White"
+                           FontWeight="Bold" Click="btnLamMoi_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- DataGrid -->
+        <Border Grid.Row="2" Background="White" Margin="10" BorderBrush="#DEE2E6" BorderThickness="1">
+            <DataGrid x:Name="dgHoaDon" 
+                     AutoGenerateColumns="False"
+                     CanUserAddRows="False"
+                     SelectionMode="Single"
+                     GridLinesVisibility="Horizontal"
+                     HeadersVisibility="Column"
+                     SelectionChanged="dgHoaDon_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã Hóa Đơn" Binding="{Binding MaHoaDon}" Width="100" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Số Phòng" Binding="{Binding SoPhong}" Width="100"/>
+                    <DataGridTextColumn Header="Mã Hợp Đồng" Binding="{Binding MaHopDong}" Width="100"/>
+                    <DataGridTextColumn Header="Ngày Lập" Binding="{Binding NgayLap, StringFormat=dd/MM/yyyy}" Width="120"/>
+                    <DataGridTextColumn Header="Tổng Tiền (VNĐ)" Binding="{Binding TongTien, StringFormat=N0}" Width="150"/>
+                    <DataGridTextColumn Header="Trạng Thái" Binding="{Binding TrangThaiThanhToan}" Width="*"/>
+                </DataGrid.Columns>
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Height" Value="35"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding TrangThaiThanhToan}" Value="Đã thanh toán">
+                                <Setter Property="Background" Value="#D4F5D4"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding TrangThaiThanhToan}" Value="Chưa thanh toán">
+                                <Setter Property="Background" Value="#FFE6E6"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+            </DataGrid>
+        </Border>
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="3" Background="#F8F9FA" Height="30">
+            <StatusBarItem>
+                <TextBlock x:Name="lblStatus" Text="Sẵn sàng" FontWeight="Bold"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="lblTongSo" Text="Tổng số hóa đơn: 0" FontWeight="Bold"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</UserControl>
